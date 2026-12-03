@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lapa's Lost Feathers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%20-8%20100%20108%22%3E%3Cpath%20d%3D%22M40%2012C32-6%2046-12%2049-3c4-12%2020-6%2013%2014z%22%20fill%3D%22%23a8142c%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2244%22%20fill%3D%22%23d3213c%22/%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2251%22%20rx%3D%2220%22%20ry%3D%2219%22%20fill%3D%22%23fff%22/%3E%3Cellipse%20cx%3D%2270%22%20cy%3D%2251%22%20rx%3D%2220%22%20ry%3D%2219%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2247%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2247%22%20r%3D%2210%22%20fill%3D%22%23ffd23f%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2247%22%20r%3D%226%22%20fill%3D%22%2314233b%22/%3E%3Ccircle%20cx%3D%2267%22%20cy%3D%2247%22%20r%3D%226%22%20fill%3D%22%2314233b%22/%3E%3Cpath%20d%3D%22M50%2040c16%200%2021%2012%2018%2024-2%2011-11%2020-18%2027-7-7-16-16-18-27-3-12%202-24%2018-24z%22%20fill%3D%22%23fff3d6%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE a bright children's game, plain words
+   IDEA a scarlet macaw who speaks every language has lost her feathers; each study stop wins one back
+   PICTURE the macaw on her branch, a fan of 16 feathers that fill with colour as you learn
+   COLOUR sky blue ground, macaw scarlet leads, sun yellow accent, deep blue for French
+   TYPE Lilita One for names and buttons, Nunito for reading
+   LAYOUT laptop: macaw left, three roads right, games below; phone: title, macaw, roads, games */
+:root{color-scheme:light dark;--bg:light-dark(#9bdcf5,#0f2440);--ink:light-dark(#14233b,#eef6ff);--card:light-dark(#ffffff,#1b3556);--soft:light-dark(#e3f5fd,#24456d);--line:light-dark(#b9dcec,#3a5f8c);--red:#d3213c;--blue:#2357c6;--gold:#ffc928;--plum:#8a2f8f;--good:light-dark(#0c7a45,#63e0a2);--bad:light-dark(#b3152e,#ff9aa8);--mute:light-dark(#3d5570,#b9cfe8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.disp{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}h3{font-size:20px}p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;min-height:44px}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(3vw,16px) 56px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}
+.top .sp{flex:1}
+.pill{background:var(--card);border-radius:99px;padding:8px 16px;white-space:nowrap}
+.home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+.scene svg{display:block;width:100%;height:auto}
+.scene .f{cursor:pointer}.scene .f:hover{filter:brightness(1.12)}
+.go{background:var(--red);color:#fff;border-radius:18px;padding:14px 22px;font:400 21px/1.2 "Lilita One","Arial Black",sans-serif;box-shadow:0 5px 0 #8f1126}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1126}
+.go.alt{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.panel .go.alt{background:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.center{justify-content:center;text-align:center}
+.road{margin-bottom:18px}.road>div:first-child{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:8px}
+.road small{font-size:15px;color:var(--mute)}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stops.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stop{background:var(--c);color:#fff;border-radius:16px;padding:10px 12px;text-align:left;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 10px;align-items:center;box-shadow:0 4px 0 color-mix(in srgb,var(--c),#000 35%);line-height:1.15}
+.stop:active{transform:translateY(3px);box-shadow:none}
+.stop.y{color:#2b2000}
+.stop svg{width:40px;height:40px;grid-row:span 2}.stop b{font:400 17px/1.1 "Lilita One","Arial Black",sans-serif}
+.stop span{font-size:14px}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.gm{background:var(--card);border-radius:20px;padding:18px;text-align:left;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;gap:6px}
+.gm:active{transform:translateY(4px);box-shadow:none}
+.gm p{font-weight:500;font-size:16px;line-height:1.35}.gm i{font-style:normal;font-size:14px;color:var(--mute);margin-top:auto}
+.play{max-width:760px;margin:0 auto}
+.bar{height:16px;border-radius:99px;background:var(--card);overflow:hidden;flex:1;min-width:90px}.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .35s}
+.panel{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px);margin-top:14px}
+.panel .q{font-size:clamp(20px,3.2vw,25px);line-height:1.3;font-weight:800;margin-bottom:18px}
+.fact{font-size:clamp(20px,3vw,24px);line-height:1.65;font-weight:700}
+.hid{display:inline-block;background:var(--c);color:transparent;border-radius:10px;padding:0 10px;min-height:38px;line-height:38px;font-size:inherit;user-select:none;background-image:repeating-linear-gradient(60deg,#fff3 0 6px,transparent 6px 14px);vertical-align:baseline}
+.hid.on{background:var(--gold);color:#2b2000;background-image:none}
+.opts{display:grid;gap:10px}
+.opt{background:var(--soft);border:3px solid var(--line);border-radius:16px;padding:12px 16px;text-align:left;font-size:18px;line-height:1.3;width:100%}
+.opt.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold),var(--card) 60%)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good),var(--card) 78%)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad),var(--card) 80%)}
+.opt[disabled]{cursor:default}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two .opts{align-content:start}
+.word{font:400 clamp(34px,8vw,54px)/1.1 "Lilita One","Arial Black",sans-serif;text-align:center;overflow-wrap:anywhere}
+.gloss{text-align:center;color:var(--mute);margin-bottom:16px}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.bk{border-radius:18px;padding:12px;color:#fff;background:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c),#000 35%);font-size:18px;line-height:1.2}
+.bk.y{color:#2b2000}.bk small{display:block;font-size:14px;font-weight:700;margin-top:4px;min-height:1.3em}
+.tiles,.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.slots{margin-bottom:18px}
+.t{width:46px;height:50px;border-radius:12px;background:var(--gold);color:#2b2000;font:400 24px/50px "Lilita One","Arial Black",sans-serif;text-align:center;padding:0;box-shadow:0 4px 0 #c08f00}
+.t[disabled]{opacity:.25;box-shadow:none}
+.s{width:42px;height:50px;border-bottom:5px solid var(--line);font:400 26px/50px "Lilita One","Arial Black",sans-serif;text-align:center}
+.fb{border-radius:20px;padding:14px 18px;margin-top:16px;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--soft)}
+.fb svg{width:72px;height:72px}.fb b{display:block;font:400 21px/1.2 "Lilita One","Arial Black",sans-serif}.fb.g b{color:var(--good)}.fb.r b{color:var(--bad)}.fb p{line-height:1.35}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.line{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.line li{background:color-mix(in srgb,var(--good),var(--card) 78%);border-radius:14px;padding:8px 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;line-height:1.3}.line b{white-space:nowrap}
+.sky{position:relative;height:290px;border-radius:24px;overflow:hidden;margin:12px 0;background:linear-gradient(light-dark(#4fb4e6,#0b1a30),light-dark(#d6f2fd,#24588a))}
+.sky:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:#2f8a4c;border-radius:50% 50% 0 0/14px 14px 0 0}
+.drop{position:absolute;left:50%;top:0;translate:-50% 0;background:#fff;color:#14233b;border-radius:40px;padding:10px 26px;text-align:center;font:400 30px/1.1 "Lilita One","Arial Black",sans-serif;white-space:nowrap;box-shadow:0 5px 0 #0003}
+.drop small{display:block;font:700 15px/1.3 Nunito,sans-serif}
+textarea{width:100%;min-height:130px;font:700 18px/1.5 Nunito,sans-serif;color:inherit;background:var(--soft);border:3px solid var(--line);border-radius:16px;padding:12px 14px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.key{border-radius:99px;padding:8px 16px;border:3px dashed var(--line);color:var(--mute);line-height:1.25}.key.on{border:3px solid var(--good);color:var(--ink);background:color-mix(in srgb,var(--good),var(--card) 78%)}
+.stars{font-size:30px;letter-spacing:4px;line-height:1}.big{font-size:60px;text-align:center;color:var(--gold);-webkit-text-stroke:2px #a87400}
+.mini{font-size:14px;font-weight:700}
+.note{background:var(--soft);border-radius:18px;padding:14px 18px;margin:16px 0}
+.conf{position:fixed;top:-60px;width:16px;height:46px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;pointer-events:none;animation:fall 2.6s ease-in forwards;z-index:9}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media(max-width:940px){.home{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px;margin:0 auto;width:100%}.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stops,.stops.four{grid-template-columns:repeat(2,minmax(0,1fr))}.stop{grid-template-columns:30px minmax(0,1fr);padding:10px}.stop svg{width:30px;height:30px}.games{grid-template-columns:minmax(0,1fr)}.fb{grid-template-columns:52px minmax(0,1fr)}.fb svg{width:52px;height:52px}.fb .go{grid-column:1/-1}.line li{grid-template-columns:minmax(0,1fr);gap:0}.opt{padding:10px 12px;font-size:17px}.t{width:40px}.s{width:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--s1:light-dark(#35a7e0,#0a1838);--s2:light-dark(#bfeafb,#25568f);--s3:light-dark(#fff0c2,#6d5a94);--sun:light-dark(#ffd447,#f6f0d8);--m1:light-dark(#7fb7c9,#274a72);--m2:light-dark(#4f9a8d,#1d4a58);--m3:light-dark(#2d8357,#14493f);--m4:light-dark(#16613f,#0c3530);--fi:light-dark(#ffffff,#9fc3e6)}
+body{min-height:100vh;background:linear-gradient(var(--s1),var(--bg) 340px) no-repeat,var(--bg)}
+.scene{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 8px 0 light-dark(#5fb2d4,#091730)}
+.scene>svg{cursor:default}
+.hi{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center}
+.go{transition:transform .12s}.go:hover{transform:translateY(-2px)}
+.bubble{position:absolute;left:61%;top:24%;background:#fff;color:#14233b;border-radius:22px;padding:8px 18px;font:400 24px/1.1 "Lilita One","Arial Black",sans-serif;text-align:center;transform-origin:0 100%;animation:pop .25s cubic-bezier(.2,1.6,.4,1)}
+.bubble small{display:block;font:800 14px/1.2 Nunito,sans-serif;color:#3d5570}.bubble:after{content:"";position:absolute;left:4px;bottom:-10px;border:10px solid transparent;border-top-color:#fff;border-left-color:#fff}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.bird{animation:bob 3.6s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-5px)}}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5s infinite}@keyframes blink{0%,95%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+.f>g{transition:transform .18s}.f:hover>g{transform:scale(1.06)}
+.f.new>g{animation:grow .9s .25s cubic-bezier(.2,1.5,.4,1) both}@keyframes grow{from{transform:scale(0)}}
+.lede{font-size:17px;margin:0 0 12px;max-width:56ch}
+.stop{position:relative;transition:transform .12s;background:linear-gradient(160deg,color-mix(in srgb,var(--c),#fff 14%),var(--c) 55%);box-shadow:0 5px 0 color-mix(in srgb,var(--c),#000 38%)}
+.stop:not(.y){background:linear-gradient(160deg,color-mix(in srgb,var(--c),#fff 4%),color-mix(in srgb,var(--c),#000 12%))}
+.stop:hover{transform:translateY(-3px)}.stop:active{transform:translateY(3px)}
+.stop.here{outline:4px solid var(--gold);outline-offset:2px}.stop .me{position:absolute;right:-8px;top:-18px;width:42px;height:42px;animation:bob .8s ease-in-out infinite alternate}
+.gm{position:relative;overflow:hidden;background:var(--c);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--c),#000 38%);padding:18px 18px 16px;min-height:190px;transition:transform .12s}
+.gm:hover{transform:translateY(-3px)}.gm i{color:#fff;font-weight:800}.gm p{font-weight:700;max-width:24ch}.gm h3{font-size:25px}
+.gm svg{position:absolute;right:-8px;bottom:-10px;width:112px;height:112px;opacity:.3}
+.gm>*:not(svg){position:relative}
+.home{align-items:stretch}.scene{display:flex;flex-direction:column;justify-content:flex-end;background:var(--s1)}.scene>svg,.clouds svg,.sky>svg{overflow:visible}
+.panel .bk{min-height:66px}.panel .bk small:empty{display:none}
+.rb{display:flex;flex-wrap:wrap}.rb .bk{flex:1 1 calc(25% - 10px)}
+.fact{line-height:1.95}
+/* each stop is its own world */
+body.world{background:radial-gradient(120% 90% at 85% 100%,color-mix(in srgb,var(--c),#000 45%),var(--c) 62%) fixed var(--c)}
+body.world .top h2,body.world .play>.row>span:not(.pill){color:var(--on)}
+.wm{position:fixed;right:-4vw;bottom:-6vw;width:min(58vw,520px);opacity:.16;color:#fff;pointer-events:none;z-index:-1}
+.panel{animation:rise .28s cubic-bezier(.2,.9,.3,1.1);box-shadow:0 8px 0 #0000002e}@keyframes rise{from{transform:translateY(18px);opacity:.2}}
+.bar{overflow:visible;position:relative;background:#ffffff55;border:3px solid #fff;height:20px}.bar i{position:relative;min-width:8px}.bar i svg{position:absolute;right:-19px;top:-13px;width:38px;height:38px}
+.opt{box-shadow:0 4px 0 var(--line);transition:transform .1s}.opt:not([disabled]):hover{transform:translateY(-2px)}.opt:not([disabled]):active{transform:translateY(3px);box-shadow:none}
+.opt.ok:after{content:" ✓";color:var(--good);font-weight:800}.opt.no:after{content:" ✗";color:var(--bad);font-weight:800}
+.opt.tf{color:#fff;background:var(--c);border-color:transparent;box-shadow:0 6px 0 color-mix(in srgb,var(--c),#000 38%);text-align:center;font:400 28px/1.2 "Lilita One","Arial Black",sans-serif;padding:26px 12px}
+.opt.tf[disabled]{opacity:.45}.opt.tf.ok{opacity:1;border-color:var(--gold)}.opt.tf:after{color:#fff!important}
+.word{animation:pop .22s}.bk{transition:transform .1s}.bk:not([disabled]):hover{transform:translateY(-2px)}.bk:active{transform:translateY(3px)}
+.sky{height:350px;background:linear-gradient(var(--s1),var(--s2) 70%,var(--s3))}.sky:after{display:none}.sky>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px}
+.drop{background:none!important;box-shadow:none;padding:0}.drop>svg{display:block;width:120px;height:64px;margin:0 auto -6px}.drop>div{background:#fff;border-radius:22px;padding:8px 24px 10px;box-shadow:0 5px 0 #0003}.drop.miss>div{background:#ffc2ca}
+.clouds{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.clouds>div{position:absolute;inset:-60vh 0 0;transition:translate .9s cubic-bezier(.3,.8,.3,1)}.clouds svg{position:absolute;fill:#fff}
+.hid{box-shadow:0 3px 0 color-mix(in srgb,var(--c),#000 35%)}.hid.on{box-shadow:none;animation:pop .22s}
+.ft{display:block;width:74px;margin:0 auto -6px;animation:grow .7s cubic-bezier(.2,1.5,.4,1) both;transform-origin:50% 100%}
+.foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:20px}
+@media(max-width:940px){.scene{max-width:none}}
+@media(max-width:560px){.gm{min-height:150px}.t{width:42px;height:48px}.slots{gap:5px}.s{width:min(34px,calc((100vw - 110px)/10));font-size:22px}.bubble{font-size:19px;left:58%}.sky{height:310px}}
+@media(prefers-reduced-motion:reduce){.lid{transform:scaleY(0)!important}}
+</style></head><body><main class="wrap" id="app"><h1>Lapa’s Lost Feathers</h1></main>
+<script>
+{
+const R='#d3213c',B='#2357c6',Y='#ffc928',C=['#d3213c','#cf3a1c','#c4500f','#a86100','#c21f5b','#a3286f','#2357c6','#1f78c9','#11789a','#1b6f8f','#4a4fc4','#6a3fb5','#ffc928','#f5b51f','#ffd75a','#e9a400'];
+/* Data. Card text: {{word}} is covered until tapped. mc: first option is correct. */
+const ROADS=[['The Spanish road','From Iberia to the Americas',6],['The French road','From Gaul to the world',6],['The big ideas','Numbers, how they work, empires',4]];
+const S=[
+{id:'iberia',n:'Before Rome',w:'before 218 BC',ic:'<path d="M4 42 16 16l8 14 6-10 14 22z"/>',
+cards:[['Who lived in Iberia?','Spain and Portugal sit on a piece of land called Iberia. The {{Iberians}} lived on the east and south coasts. The {{Celts}} lived in the north, west and center.'],
+['A mystery language','The {{Basques}} lived in the western Pyrenees mountains. Their language was there before Rome, and people {{still speak it}} today in Spain and France. It has no known relatives on Earth!'],
+['Traders from the sea','{{Phoenicians}} and Greeks came by ship to trade. They built ports like {{Cádiz}}.'],
+['Words they left','Spanish kept some old words. *Izquierda* (left) is {{Basque}}. *Camino* (road) and *carro* (cart) are {{Celtic}}. *Cádiz* is {{Phoenician}}.']],
+g:[{k:'match',q:'Match each people with their home.',p:[['Iberians','East and south coasts'],['Celts','North, west and center'],['Basques','Western Pyrenees mountains'],['Phoenicians','Ports by the sea']]},
+{k:'sort',q:'Who gave Spanish this word?',b:['Basque','Celtic','Phoenician'],i:[['izquierda','left',0],['camino','road',1],['Cádiz','a port city',2],['carro','cart',1]]},
+{k:'mc',q:'A scientist looks for the “family” of Basque. What does the scientist find?',o:['No known relatives','It is a child of Latin','It is a sister of Arabic'],why:'Basque is not related to any other known language.'},
+{k:'tf',q:'Basque died out when the Romans came.',a:false,why:'Basque is still spoken today in Spain and France.'},
+{k:'tiles',q:'Spell the language that gave us izquierda.',a:'BASQUE'}],
+fun:'The Lady of Elche is a stone statue that the Iberians carved about 2,400 years ago.'},
+{id:'rome',n:'Rome and Latin',w:'218 BC – AD 400s',ic:'<path d="M6 42V12h36v30h-7V30a5 5 0 0 0-10 0v12h-3V30a5 5 0 0 0-10 0v12z"/>',
+cards:[['Rome arrives','In {{218 BC}} Rome sent armies to Iberia to fight its enemy, {{Carthage}}. It took about 200 years to conquer all the land.'],
+['How Latin spread','{{Soldiers}}, {{traders}} and {{settlers}} brought Latin. Slowly, almost everyone switched to it. Only the {{Basques}} did not.'],
+['Two kinds of Latin','Books used Classical Latin. Ordinary people spoke {{Vulgar Latin}}, or “street” Latin. Spanish grew from {{street}} Latin.'],
+['A big family','When the empire broke apart, Latin changed in each region. Its children are {{Spanish}}, {{Portuguese}}, {{Catalan}}, {{French}}, {{Italian}} and {{Romanian}}.']],
+g:[{k:'sort',q:'Book Latin or street Latin? Think: which one looks like Spanish?',b:['Book Latin','Street Latin'],i:[['caballus','horse',1],['equus','horse',0],['casa','hut, house',1],['domus','house',0],['bucca','mouth',1],['os','mouth',0]]},
+{k:'mc',q:'You meet a baker in Roman Iberia. Which Latin does the baker speak?',o:['Vulgar Latin, the everyday kind','Classical Latin, the book kind','No Latin, only Greek'],why:'Ordinary people spoke Vulgar (“street”) Latin.'},
+{k:'sort',q:'Is this language a child of Latin?',b:['Child of Latin','Not a child'],i:[['Italian','',0],['Basque','',1],['Romanian','',0],['English','a Germanic language',1],['Portuguese','',0],['Arabic','',1]]},
+{k:'order',q:'Put the story of Latin in order.',i:[['1','Rome sends armies to Iberia'],['2','Soldiers, traders and settlers bring Latin'],['3','Almost everyone switches to Latin'],['4','The empire falls and Latin becomes many languages']]},
+{k:'tf',q:'Spanish and French come from the same mother language.',a:true,why:'Both come from Latin, so they are sisters.'},
+{k:'tiles',q:'Spell the other name for “street” Latin.',a:'VULGAR'}],
+fun:'The Romans built the aqueduct of Segovia about 1,900 years ago. It is still standing!'},
+{id:'visigoths',n:'The Visigoths',w:'AD 400s – 711',ic:'<path d="M6 38V14l10 9 8-15 8 15 10-9v24z"/>',
+cards:[['New rulers','Rome fell apart in the 400s. Germanic peoples moved in. The {{Visigoths}} ruled Iberia until 711. Their capital was {{Toledo}}.'],
+['They changed too','The Visigoths gave up their own language, {{Gothic}}. They began to speak the local {{Latin}}.'],
+['Germanic words','We still use their words: *guerra* ({{war}}), *guardia* ({{guard}}), *ropa* ({{clothes}}) and *blanco* ({{white}}). Their names too: Rodrigo, Fernando, Alfonso, Gonzalo.']],
+g:[{k:'sort',q:'Visigoth (Germanic) word or Latin word?',b:['Visigoths','Latin'],i:[['ropa','clothes',0],['noche','night',1],['blanco','white',0],['caballo','horse',1],['guerra','war',0],['guardia','guard',0],['boca','mouth',1]]},
+{k:'tf',q:'The Visigoths made everyone in Iberia speak Gothic.',a:false,why:'They gave up Gothic and spoke the local Latin.'},
+{k:'mc',q:'Four friends are named Rodrigo, Fernando, Alfonso and Gonzalo. Where do their names come from?',o:['The Visigoths','The Arabs','The Taíno'],why:'They are Germanic names from the Visigoths.'},
+{k:'tiles',q:'Spell the city of the Visigoth kings.',a:'TOLEDO'},
+{k:'tiles',q:'Spell the people who came after Rome.',a:'VISIGOTHS'}],
+fun:'King Recceswinth gave a gold crown as an offering in the 600s. You can still see it today.'},
+{id:'alandalus',n:'Al-Andalus',w:'711 – 1492',ic:'<path d="M8 42V24c0-9 6-12 16-18 10 6 16 9 16 18v18H31V29a7 7 0 0 0-14 0v13z"/>',
+cards:[['The year 711','In {{711}} Muslim armies came from {{Africa}}. In a few years they ruled most of Iberia. They called it {{al-Andalus}}.'],
+['Living side by side','Christians there kept speaking a language from Latin. But soon it was full of {{Arabic}} words: about {{4,000}} of them!'],
+['Spot the al-','In Arabic, *al* means {{the}}. So *la almohada* really says “the {{the}} pillow”!'],
+['More Arabic words','*Aceite* (oil), *azúcar* (sugar), *arroz* (rice) and *almohada* (pillow) are {{Arabic}} words. *Ojalá* means “if {{God}} wills.”']],
+g:[{k:'sort',q:'Arabic word or Latin word?',b:['Arabic','Latin'],i:[['arroz','rice',0],['casa','house',1],['aceite','oil',0],['azúcar','sugar',0],['noche','night',1],['ojalá','if God wills',0],['almohada','pillow',0],['boca','mouth',1]]},
+{k:'mc',q:'Why does “la almohada” say “the” two times?',o:['Both la and al mean “the”','It names two pillows','Latin had two words for “the”'],why:'La is “the” in Spanish. Al is “the” in Arabic.'},
+{k:'tf',q:'Arabic words came into Spanish because Muslims ruled most of Iberia for a long time.',a:true,why:'People lived side by side, and the words came into daily speech.'},
+{k:'mc',q:'From where did the armies of 711 come?',o:['Africa','Italy','France'],why:'They crossed from Africa into Iberia.'},
+{k:'tiles',q:'Spell the name of Muslim Iberia.',a:'AL-ANDALUS'}],
+fun:'Tariq landed at a giant rock in 711. Gibraltar is named for it: Jabal Tariq, “Tariq’s Mountain.”'},
+{id:'castile',n:'Castile and 1492',w:'722 – 1492',ic:'<path d="M6 42V10h6v5h5v-5h6v5h5v-5h6v5h4v-5h4v32H30V32a6 6 0 0 0-12 0v10z"/>',
+cards:[['The Reconquista','From the mountains in the north, {{Christian}} kingdoms slowly took back the land. This is the {{Reconquista}}. It took almost {{800}} years.'],
+['Castile wins','Each kingdom had its own language. {{Castile}} grew the strongest, and its language spread south. That is why Spanish is also called {{castellano}}.'],
+['1492, part one','January: {{Granada}}, the last Muslim kingdom, gave up. August: {{Antonio de Nebrija}} published the first Spanish {{grammar}} book.'],
+['1492, part two','October: {{Columbus}} reached the {{Americas}}. Now Spanish would cross the ocean.']],
+g:[{k:'order',q:'Put the year 1492 in order.',i:[['January','Granada gives up'],['August','Nebrija publishes his grammar'],['October','Columbus reaches the Americas']]},
+{k:'match',q:'Match each name with the right clue.',p:[['Granada','The last Muslim kingdom'],['Nebrija','Wrote the grammar of Spanish'],['Castile','The strongest Christian kingdom'],['Columbus','Sailed to the Americas']]},
+{k:'mc',q:'In which direction did the Christian kingdoms move during the Reconquista?',o:['From north to south','From south to north','From the ocean to the mountains'],why:'They began in the northern mountains and moved south.'},
+{k:'tf',q:'Castellano is another name for Spanish.',a:true,why:'The name comes from the kingdom of Castile.'},
+{k:'tiles',q:'Spell the last Muslim kingdom in Iberia.',a:'GRANADA'},
+{k:'tiles',q:'Spell the last name of the man with the grammar book.',a:'NEBRIJA'}],
+fun:'In 1569 Casiodoro de Reina published a whole Bible in Spanish. People call it the Bear Bible: its first page shows a bear reaching for honey.'},
+{id:'americas',n:'The Americas',w:'1492 – today',ic:'<path d="M22 6h3v5l13 15H25v5h18l-7 11H12L5 31h17z"/>',
+cards:[['Across the ocean','After 1492 Spanish people came to the Americas to {{rule}} and to {{settle}}. They brought their {{language}} with them.'],
+['New things, new words','They saw animals, foods and storms with no Spanish name. So Spanish {{borrowed}} words from {{native}} languages.'],
+['Three languages to know','{{Taíno}} (the Caribbean): huracán, canoa, hamaca. {{Nahuatl}} (Mexico): chocolate, tomate. {{Quechua}} (the Andes): llama.'],
+['On to English','Then English borrowed many of them from {{Spanish}}: hurricane, canoe, hammock, tomato!']],
+g:[{k:'sort',q:'Which native language gave us this word?',b:['Taíno','Nahuatl','Quechua'],i:[['canoa','canoe',0],['tomate','tomato',1],['llama','an animal',2],['hamaca','hammock',0],['chocolate','chocolate',1],['huracán','hurricane',0]]},
+{k:'match',q:'Where was each language spoken?',p:[['Taíno','The Caribbean'],['Nahuatl','Mexico'],['Quechua','The Andes'],['Basque','Spain and France']]},
+{k:'mc',q:'How did English get the word “hammock”?',o:['From Taíno, through Spanish','From Latin, through French','From Arabic, through Greek'],why:'Spanish borrowed hamaca from Taíno. Then English borrowed it.'},
+{k:'tf',q:'The word llama comes from the Andes mountains.',a:true,why:'It is a Quechua word, from the Andes.'},
+{k:'tiles',q:'Spell the native language of the Caribbean.',a:'TAÍNO'},
+{k:'tiles',q:'Spell the language that gave us tomate.',a:'NAHUATL'},
+{k:'tiles',q:'Spell the language that gave us llama.',a:'QUECHUA'}],
+fun:'Canoa was the first word from the Americas in a Spanish dictionary, around 1495.'},
+{id:'gaul',n:'The Gauls',w:'before 50 BC',ic:'<path d="M21 44V32C8 33 4 22 12 17 12 6 24 2 28 9c10-2 15 8 9 14 2 8-6 11-11 9v12z"/>',
+cards:[['The people of Gaul','Long ago France was called Gaul. The {{Gauls}} lived there. They were {{Celtic}} tribes. Their priests and teachers were the {{Druids}}.'],
+['Greek visitors','{{Greek}} sea traders started the city of {{Marseille}} about 600 BC.'],
+['Words that lived on','The Gaulish language is gone, but about {{150}} of its words live on in French. *Chêne* ({{oak}}), *mouton* ({{sheep}}) and *ruche* ({{beehive}}) are from farms and nature.'],
+['A famous city','{{Paris}} is named after a Gaulish tribe, the Parisii.']],
+g:[{k:'match',q:'Match the Gaulish word with its meaning.',p:[['chêne','oak tree'],['mouton','sheep'],['ruche','beehive'],['alouette','lark (a bird)']]},
+{k:'mc',q:'The Gauls were part of which larger group?',o:['The Celts','The Phoenicians','The Germanic peoples'],why:'The Gauls were Celtic tribes.'},
+{k:'tf',q:'The Gauls left French many words about farms and nature.',a:true,why:'Oak, sheep, beehive and lark are good examples.'},
+{k:'match',q:'Who was who?',p:[['Gauls','Celtic tribes'],['Druids','Priests and teachers'],['Greeks','Traders who started Marseille']]},
+{k:'tiles',q:'Spell the Celtic people of old France.',a:'GAULS'},
+{k:'tiles',q:'Spell the city named after a Gaulish tribe.',a:'PARIS'}],
+fun:'Druids did not use books. They learned everything by heart!'},
+{id:'caesar',n:'Rome in Gaul',w:'50 BC – AD 400s',ic:'<path d="M8 34c0-16 8-24 18-24 10 0 14 8 14 16v16H28V30H18v8H8zM10 12 24 4l16 6z"/>',
+cards:[['Caesar comes','The Roman general {{Julius Caesar}} fought the Gauls for eight years. In 52 BC their chief, {{Vercingetorix}}, gave up.'],
+['Rome builds','The Romans built {{roads}}, {{cities}} and {{schools}}. Slowly, the Gauls switched to {{Latin}}.'],
+['Two sisters','French and Spanish are sisters, children of street Latin. But {{French}} changed the old words much more.'],
+['Spot the pattern','Where Spanish has *es-*, French often has {{é-}}. *Escuela* is {{école}}. *Estrella* is {{étoile}}.']],
+g:[{k:'match',q:'Find the sister words: Spanish and French.',p:[['agua','eau'],['caballo','cheval'],['escuela','école'],['estrella','étoile']]},
+{k:'order',q:'How did Latin win in Gaul?',i:[['1','Gauls speak Gaulish'],['2','Caesar conquers Gaul'],['3','Romans build roads, cities and schools'],['4','The Gauls speak Latin']]},
+{k:'mc',q:'Latin aqua became agua in one language and eau in another. What does this show?',o:['French changed Latin more','Spanish changed Latin more','French did not come from Latin'],why:'Agua still looks like aqua. Eau looks very different.'},
+{k:'tf',q:'Vercingetorix was a Roman general.',a:false,why:'He was the chief of the Gauls. Caesar was the Roman general.'},
+{k:'tiles',q:'Spell the name of the Roman who conquered Gaul.',a:'CAESAR'}],
+fun:'Estrella, étoile and star: English has the same word family, too!'},
+{id:'franks',n:'The Franks',w:'400s – 900s',ic:'<path d="M22 4h4v40h-4zM8 12c8 2 12 2 14 0v16c-4-2-8-2-14 2-5-6-5-12 0-18z"/>',
+cards:[['A new people','As Rome fell in the 400s, a Germanic people took over Gaul. They were the {{Franks}}.'],
+['A new name','The land became *Francia*, “land of the {{Franks}}.” Today we say {{France}}.'],
+['King Clovis','{{Clovis}} was king of the Franks. He was {{baptized}} a Christian around AD 500.'],
+['Frankish words','The Franks gave French some words: *guerre* ({{war}}), *garder* ({{to keep}}), *jardin* ({{garden}}) and *bleu* ({{blue}}).']],
+g:[{k:'sort',q:'Who gave French this word?',b:['Gauls','Latin','Franks'],i:[['bleu','blue',2],['cheval','horse',1],['mouton','sheep',0],['jardin','garden',2],['école','school',1],['chêne','oak',0],['garder','to keep',2],['eau','water',1]]},
+{k:'mc',q:'What does the old name Francia mean?',o:['Land of the Franks','Land of the free','Land of the Gauls'],why:'Francia comes from the Franks.'},
+{k:'tf',q:'The Franks were a Germanic people, like the Visigoths.',a:true,why:'Both were Germanic peoples who moved in as Rome fell.'},
+{k:'mc',q:'What happened to Clovis around AD 500?',o:['He became a Christian by baptism','He lost a war to Caesar','He sailed to Canada'],why:'King Clovis was baptized.'},
+{k:'tiles',q:'Spell the king of the Franks.',a:'CLOVIS'}],
+fun:'The Spanish guerra and the French guerre both mean “war,” and both are Germanic words.'},
+{id:'kings',n:'Kings and books',w:'1539 – 1635',ic:'<path d="M6 10c8-3 14-2 18 2 4-4 10-5 18-2v29c-8-3-14-2-18 2-4-4-10-5-18-2z"/>',
+cards:[['The kings’ French','Around {{Paris}}, where the kings lived, people said *oïl* for “yes.” That became {{oui}}. The kings’ speech won and spread.'],
+['1539: a new law','King Francis I ordered that laws and court papers be in {{French}}, not {{Latin}}. Printing presses spread French {{books}}.'],
+['1635: the Académie française','Cardinal Richelieu founded it to {{guard}} the French language. Its 40 members still write the official {{dictionary}}.']],
+g:[{k:'match',q:'Match the year or person with the event.',p:[['1539','Laws are written in French'],['1635','The Académie française begins'],['Francis I','The king with the language law'],['Richelieu','The cardinal with the Académie']]},
+{k:'mc',q:'Before 1539, a French judge opens a law book. In what language is it?',o:['Latin','Spanish','Gaulish'],why:'The 1539 law changed the courts from Latin to French.'},
+{k:'tf',q:'The Académie française still makes a dictionary today.',a:true,why:'Its 40 members still write the official dictionary.'},
+{k:'mc',q:'Which invention spread French books across the kingdom?',o:['The printing press','The telephone','The compass'],why:'Printing presses made many copies of French books.'},
+{k:'tiles',q:'Spell the old language that left the French courts.',a:'LATIN'}],
+fun:'In 1535 Olivétan translated the whole Bible into French from Hebrew and Greek. He was John Calvin’s cousin!'},
+{id:'revolution',n:'Revolution and schools',w:'1789 – 1880s',ic:'<path d="M8 4h4v40H8zM14 6c8-4 14 4 26 0v20c-12 4-18-4-26 0z"/>',
+cards:[['Many languages','In 1794 France had 28 million people. Only about {{3 million}} spoke French well!'],
+['What did they speak at home?','Most people spoke {{local}} languages: {{Breton}}, {{Occitan}}, {{Basque}}, {{Alsatian}} and more.'],
+['One language for all','The {{Revolution}} wanted one language for the whole nation.'],
+['School changes everything','In the 1880s free public {{schools}} finally taught {{everyone}} French.']],
+g:[{k:'sort',q:'Was this a local language in France, or not?',b:['Local language','Not local'],i:[['Breton','',0],['Occitan','',0],['Nahuatl','',1],['Alsatian','',0],['Quechua','',1],['Basque','',0]]},
+{k:'order',q:'How did French reach every home?',i:[['1539','Laws are written in French'],['1635','The Académie française begins'],['1794','Only 3 of 28 million speak French well'],['1880s','Free public schools teach French']]},
+{k:'tf',q:'In 1794 nearly everyone in France spoke French well.',a:false,why:'Only about 3 million of 28 million did.'},
+{k:'mc',q:'What finally taught French to all the children of France?',o:['Free public schools','Roman roads','Greek traders'],why:'The free schools of the 1880s did it.'},
+{k:'tiles',q:'Spell one local language of France.',a:'BRETON'}],
+fun:'Today Breton and Occitan still have speakers, and some schools teach them.'},
+{id:'frworld',n:'French crosses the sea',w:'1608 – today',ic:'<path d="M24 4a20 20 0 1 0 .1 0zM10 18c6-3 9 2 12 0s-2-8 4-9 12 6 9 9-8 1-8 5 4 6 0 10-7-3-8-7-8-1-9-8z"/>',
+cards:[['Canada','In {{1608}} the explorer Champlain started {{Quebec}} City. People there still speak French.'],
+['Haiti','In {{1804}} {{Haiti}} won its freedom from France. It was the first free Black republic.'],
+['Africa','Today 65% of French speakers live in {{Africa}}. The biggest French-speaking city is {{Kinshasa}}, in the DR Congo.']],
+g:[{k:'match',q:'Match the place with its clue.',p:[['Quebec','Started by Champlain'],['Haiti','First free Black republic'],['Kinshasa','Biggest French-speaking city'],['Paris','Where the kings of France lived']]},
+{k:'sort',q:'Put each place on the right land.',b:['The Americas','Africa','Europe'],i:[['Quebec','',0],['Kinshasa','',1],['Haiti','',0],['Paris','',2],['Senegal','',1],['Marseille','',2]]},
+{k:'mc',q:'You pick 100 French speakers from all over the world. About how many live in Africa?',o:['65','32','10'],why:'About 65% of French speakers live in Africa.'},
+{k:'tf',q:'Most French speakers live in France.',a:false,why:'Most live in Africa.'},
+{k:'tiles',q:'Spell the first free Black republic.',a:'HAITI'},
+{k:'tiles',q:'Spell the city in the DR Congo.',a:'KINSHASA'},
+{k:'tiles',q:'Spell the French-speaking part of Canada.',a:'QUEBEC'}],
+fun:'A Haitian Creole proverb says: “Little by little, the bird builds its nest.” Piti piti zwazo fè nich li.'},
+{id:'numbers',n:'The big numbers',w:'speakers today',ic:'<path d="M6 42V28h9v14zM19 42V18h9v24zM32 42V6h9v36z"/>',
+cards:[['Spanish: first language','About {{519 million}} people learned Spanish as their first language. Only Mandarin Chinese and Hindi have more.'],
+['Spanish: everyone','If you also count people who learned it later, {{635 million}} can speak Spanish. It is a main language in {{21}} countries.'],
+['French','About {{396 million}} people speak French. It is the {{4th}} most spoken language in the world.'],
+['Memory trick','Spanish speakers who learned it first: 5-1-9. All Spanish speakers: the biggest number, 6-3-5. French: the smallest of the three, {{3}}-9-6.']],
+g:[{k:'match',q:'Match each number with its meaning.',p:[['519 million','Spanish is their first language'],['635 million','All people who can speak Spanish'],['396 million','People who speak French'],['21','Countries where Spanish is a main language']]},
+{k:'order',q:'Tap from the smallest to the biggest.',i:[['396 million','French speakers'],['519 million','Spanish as a first language'],['635 million','All Spanish speakers']]},
+{k:'tf',q:'More people can speak Spanish than French.',a:true,why:'635 million speak Spanish and 396 million speak French.'},
+{k:'mc',q:'Which number counts people who grew up with Spanish?',o:['519 million','635 million','396 million'],why:'635 million also counts the people who learned it later.'},
+{k:'tf',q:'French has about 396 million speakers.',a:true,why:'Yes: 3-9-6.'}],
+fun:'The United States now has more Spanish speakers than Spain!'},
+{id:'spworks',n:'How Spanish works',w:'compare with English',ic:'<path d="M4 8h40v24H22L12 42V32H4z"/>',
+cards:[['Every noun has a gender','In Spanish a noun is {{masculine}} or {{feminine}}. The words around it must match: *las casas blancas*. English just says “the white houses.”'],
+['The verb tells you who','*Hablo* = I speak. *Hablas* = you speak. *Hablamos* = {{we}} speak. *Hablan* = {{they}} speak. The {{ending}} tells you who.'],
+['Skip the subject','So Spanish can say *Hablo español* with no {{yo}}. English endings do not tell you who, so English must say {{“I.”}}'],
+['Two ways “to be”','*Ser* is {{what}} something is. *Estar* is {{how}} or {{where}} it is. English has only “to be.”'],
+['Easy to spell','Spanish has {{5}} vowel letters and 5 vowel sounds. English spelling stayed old while its sounds {{changed}}: though, through, tough, cough!']],
+g:[{k:'sort',q:'Masculine (el) or feminine (la)?',b:['el','la'],i:[['camino','road',0],['boca','mouth',1],['caballo','horse',0],['guerra','war',1],['carro','cart',0],['noche','night',1],['hamaca','hammock',1]]},
+{k:'match',q:'The ending tells who. Match them!',p:[['hablo','I speak'],['hablas','you speak'],['hablamos','we speak'],['hablan','they speak']]},
+{k:'sort',q:'Ser or estar? What it is = ser. How or where it is = estar.',b:['ser','estar'],i:[['I am tall','what I am like',0],['I am at school','where',1],['She is a doctor','what',0],['We are tired','how, right now',1],['The book is here','where',1],['It is a horse','what',0]]},
+{k:'tf',q:'“Cantamos” needs the word nosotros, or nobody knows who sings.',a:false,why:'The ending -amos already says “we.”'},
+{k:'mc',q:'Which language has one verb for both ser and estar?',o:['English','Spanish','Both of them'],why:'English uses “to be” for both.'},
+{k:'tiles',q:'Spell the verb for how or where something is.',a:'ESTAR'}],
+fun:'Old English had genders too, but English lost them!'},
+{id:'frworks',n:'How French works',w:'compare with English',ic:'<path d="M6 6h14v14H6zM28 6h14v14H28zM6 28h14v14H6zM28 28h14v14H28z"/>',
+cards:[['Silent endings','*Ils parlent* (they speak) sounds like “eel {{PARL}}.” The last three letters, {{-ent}}, make no sound!',[['ils parlent','fr']]],
+['Four spellings, one sound','*Je parle, tu parles, il parle, ils parlent*: every verb sounds like {{“parl.”}} So French, like English, must say {{who}}.',[['je parle, tu parles, il parle','fr']]],
+['One sound, many spellings','*o*, *au* and *eau* all say {{“oh”}}: vélo, chaud, beau.',[['vélo, chaud, beau','fr']]],
+['Just like English','French and English both spell words the way they sounded {{hundreds}} of years ago. That is why both have {{silent}} letters.'],
+['Counting by twenties','70 is *soixante-dix*, “sixty-ten.” 80 is *quatre-vingts*, “four {{twenties}}.” 90 is *quatre-vingt-dix*, “four twenties {{ten}}.”',[['soixante-dix, quatre-vingts, quatre-vingt-dix','fr']]]],
+g:[{k:'num',q:'Number machine! Tap the parts to build this number in French.',n:70,a:[60,10]},
+{k:'num',q:'Number machine! Build this one.',n:90,a:[80,10]},
+{k:'num',q:'Number machine! Build this one.',n:99,a:[80,10,9]},
+{k:'silent',q:'Tap every letter that makes no sound. (It sounds like “parl.”)',w:'parles',s:[4,5],why:'Tu parles sounds like “parl.” The e and the s are silent.'},
+{k:'silent',q:'Tap every silent letter. “Ils dansent” means “they dance.” It ends with an s sound.',w:'dansent',s:[4,5,6],why:'The -ent of “they” verbs makes no sound.'},
+{k:'mc',q:'Why must French say je, tu or il before parle?',o:['The verb forms sound the same','The verb forms are too long','French has no verbs'],why:'You cannot hear who is speaking, so French must say it.'},
+{k:'tf',q:'English has silent letters too, like the k in “knee.”',a:true,why:'Both languages kept old spellings.'}],
+fun:'In Belgium and Switzerland, people say septante for 70 and nonante for 90.'},
+{id:'empires',n:'Empires spread languages',w:'Latin, Spanish, French',ic:'<path d="M24 4l5 10 11 1-8 8 2 12-10-6-10 6 2-12-8-8 11-1zM10 40h28v4H10z"/>',
+cards:[['The pattern','An {{empire}} conquers a land. Its soldiers, traders and {{settlers}} bring their language. They build roads, cities and {{schools}}. After many years, people switch.'],
+['Latin','{{Rome}} took Latin to Iberia and Gaul. Latin became {{Spanish}} and {{French}}.'],
+['Spanish','After {{1492}} Spain took Spanish to the {{Americas}}.'],
+['French','France took French to {{Quebec}}, to {{Haiti}} and to {{Africa}}.'],
+['The old languages','The old languages leave {{words}} behind. *Canoa* is Taíno. *Mouton* is Gaulish. A few, like {{Basque}}, are still alive.']],
+g:[{k:'sort',q:'Which language did an empire bring here?',b:['Latin','Spanish','French'],i:[['Gaul','long ago',0],['Mexico','',1],['Quebec','',2],['Iberia','long ago',0],['Costa Rica','',1],['Haiti','',2],['Senegal','',2]]},
+{k:'order',q:'How does an empire spread its language?',i:[['1','Armies conquer a land'],['2','Settlers and traders move in'],['3','New cities, laws and schools use the language'],['4','Children grow up speaking it']]},
+{k:'mc',q:'Why do people in Costa Rica speak a language from Iberia?',o:['Spain ruled and settled the land','Costa Rica ruled Spain','Both learned it from the French'],why:'Spain brought Spanish across the ocean after 1492.'},
+{k:'tf',q:'When an empire brings a new language, every old word disappears.',a:false,why:'Old words often stay, like canoa, mouton and izquierda.'},
+{k:'match',q:'Match the empire with what it did.',p:[['Rome','Took Latin to Gaul'],['Spain','Took Spanish to Mexico'],['France','Took French to Quebec']]}],
+fun:'You speak Spanish because of Rome, Castile and Columbus. That is 3,000 years of history in your mouth!'}];
+S.forEach((s,i)=>{s.c=C[i];s.road=i<6?0:i<12?1:2;s.g.forEach((g,j)=>{g.id=s.id+j;g.st=s})});
+const RUSH={sp:{n:'Spanish',b:['Basque','Latin','Visigoths','Arabic','Taíno','Nahuatl','Quechua'],w:[['izquierda','left',0],['noche','night',1],['casa','house',1],['caballo','horse',1],['boca','mouth',1],['guerra','war',2],['ropa','clothes',2],['guardia','guard',2],['blanco','white',2],['Rodrigo','a name',2],['aceite','oil',3],['azúcar','sugar',3],['arroz','rice',3],['almohada','pillow',3],['ojalá','if God wills',3],['huracán','hurricane',4],['canoa','canoe',4],['hamaca','hammock',4],['chocolate','chocolate',5],['tomate','tomato',5],['llama','an animal',6]]},
+fr:{n:'French',b:['Gauls','Latin','Franks'],w:[['chêne','oak',0],['mouton','sheep',0],['ruche','beehive',0],['alouette','lark',0],['Paris','a city',0],['eau','water',1],['cheval','horse',1],['école','school',1],['étoile','star',1],['guerre','war',2],['garder','to keep',2],['jardin','garden',2],['bleu','blue',2],['France','a country',2]]}};
+const TL=[['218 BC','Rome sends armies to Iberia'],['52 BC','The chief of the Gauls gives up to Caesar'],['about 500','King Clovis is baptized'],['711','Muslim armies come to Iberia'],['1492','Columbus reaches the Americas'],['1539','French replaces Latin in law'],['1608','Champlain starts Quebec City'],['1635','The Académie française begins'],['1794','Only 3 million speak French well'],['1804','Haiti wins its freedom'],['1880s','Free schools teach everyone French']];
+const EX=[
+['How did Latin win in Gaul?',[['Rome conquered Gaul',/caesar|\brom(e|an)|conquer/i],['Roads, cities or schools',/road|cit(y|ies)|school/i],['People slowly switched',/slow|switch|chang|began|over time|\byears\b|(learned|started|spoke|speaking) latin/i]],'Caesar conquered Gaul for Rome. The Romans built roads, cities and schools. Slowly, the Gauls switched to Latin.'],
+['Why do Spanish and French look like sisters?',[['Both come from Latin',/latin/i],['Everyday “street” Latin',/street|vulgar|everyday|ordinary|common/i],['It changed in each region',/chang|differ|region|place|apart/i]],'Both come from street Latin. When the empire broke apart, Latin changed differently in each region.'],
+['Where is the word azúcar from, and how did it get into Spanish?',[['Arabic',/arab/i],['Muslims ruled Iberia from 711',/muslim|711|andalus|\brul/i],['People began to use the words',/\bus(e|ed|ing)\b|spoke|\bspeak|borrow|\bliv(ed|ing)\b|side by side|\bsaid\b/i]],'It is an Arabic word. Muslims ruled most of Iberia from 711, and the people there began to use Arabic words.'],
+['Why does Spanish have the words canoa and tomate?',[['Native languages',/native|ta[ií]no|nahuatl|indigenous/i],['Spanish people came to the Americas',/america|1492|columbus|came|ocean|arriv/i],['They borrowed words for new things',/borrow|new (thing|animal|food|plant|word)s?.*\b(borrow|took|use|need)|no (spanish )?name|never seen|\btook\b/i]],'Spanish people came to the Americas after 1492. They saw new things, so they borrowed words from native languages like Taíno and Nahuatl.'],
+['Why do people call Spanish castellano?',[['The kingdom of Castile',/castil/i],['Castile grew strongest',/strong|power|biggest|\bwon\b|reconquista|took back/i],['Its language spread',/spread|\bsouth|became/i]],'Castile was the strongest Christian kingdom. Its language spread south and became Spanish.'],
+['What did the kings of France do to help the French language?',[['The 1539 law',/1539|\blaws?\b|court|francis/i],['French in place of Latin',/latin/i],['The Académie française',/acad|1635|dictionary|richelieu|guard|protect/i]],'In 1539 King Francis I put the laws in French and not in Latin. In 1635 the Académie française began to guard the language.'],
+['In 1794 most people in France did not speak French well. What changed that?',[['The Revolution wanted one language',/revolution|one language/i],['Free public schools',/school/i],['Everyone learned French',/everyone|everybody|children|\bkids\b|all (the )?(people|students)|taught/i]],'The Revolution wanted one language for the nation. In the 1880s free public schools taught everyone French.'],
+['How did French reach other continents?',[['Empire, explorers or settlers',/empire|explor|settle|champlain|colon|conquer|\brul/i],['Quebec, in Canada',/quebec|québec|canada/i],['Haiti',/haiti/i],['Africa',/africa|congo|kinshasa|senegal/i]],'French explorers and settlers took it across the sea: Champlain started Quebec in 1608, and France also ruled Haiti and parts of Africa.'],
+['Your friend writes “Cantamos bien” and leaves out nosotros. Is that correct? Why?',[['The ending tells who',/ending|[ -]amos\b|\bverb/i],['It means “we”',/\bwe\b/i],['English must say the subject',/english/i]],'It is correct. The ending -amos already says “we.” In English the endings do not tell, so English must say “we.”'],
+['Spanish is easy to spell. French and English are not. Why?',[['Silent letters',/silent|no sound|not? (say|said|sound)/i],['One sound, many spellings',/(many|different) (ways|spelling)|same sound|one sound/i],['Old spelling, new sounds',/\bold\b|hundred|chang|long ago|\byears\b/i]],'French and English still spell many words the way they sounded hundreds of years ago, so they have silent letters and many spellings for one sound. Spanish spells words the way they sound now.']];
+/* State and helpers */
+const $=document.getElementById('app'),KEY='lapa6';
+let st={stars:{},seeds:0,miss:{},rush:{sp:0,fr:0},flight:0,ex:{},tl:0,mute:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const it=t=>t.replace(/\*(.+?)\*/g,'<em>$1</em>');
+const el=(h,p)=>{const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;if(p)p.append(n);return n};
+const star=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+let ac;const beep=(ok)=>{if(st.mute)return;try{ac=ac||new AudioContext();(ok===2?[523,659,784,1047]:ok?[660,880]:[220,180]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}};
+const voices=l=>{try{return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l))}catch(e){return[]}};voices('fr');
+const speak=(t,l)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l+'-FR';u.voice=voices(l)[0];u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const confetti=()=>{if(still)return;for(let i=0;i<26;i++){const d=el(`<div class="conf" style="left:${rnd(100)}%;background:${C[i%16]};animation-delay:${rnd(9)/10}s"></div>`,document.body);setTimeout(()=>d.remove(),4000)}};
+const face=m=>`<path d="M40 12C32-6 46-12 49-3c4-12 20-6 13 14z" fill="#a8142c"/><circle cx="50" cy="50" r="44" fill="${R}"/><path d="M50 6a44 44 0 0 1 0 88c20-8 31-25 31-44S70 14 50 6z" fill="#00000021"/><path d="M15 38C20 18 34 10 48 10c-12 5-22 14-27 28z" fill="#ff6b7c" opacity=".75"/><ellipse cx="30" cy="51" rx="20" ry="19" fill="#fff"/><ellipse cx="70" cy="51" rx="20" ry="19" fill="#f1f1f4"/><path d="M13 57q11 7 22 5M15 62q10 6 19 4M19 67q7 3 14 1M87 57q-11 7-22 5M85 62q-10 6-19 4M81 67q-7 3-14 1" fill="none" stroke="${R}" stroke-width="1.7" stroke-linecap="round"/>${m==='sad'?'<circle cx="33" cy="52" r="9" fill="#ffd23f"/><circle cx="67" cy="52" r="9" fill="#ffd23f"/><circle cx="33" cy="55" r="5.5" fill="#14233b"/><circle cx="67" cy="55" r="5.5" fill="#14233b"/><path d="M17 41l20-6M83 41l-20-6" stroke="#14233b" stroke-width="4.5" stroke-linecap="round"/>':'<circle cx="32" cy="47" r="10.5" fill="#ffd23f"/><circle cx="68" cy="47" r="10.5" fill="#ffd23f"/><g class="pu"><circle cx="33" cy="47" r="6.5" fill="#14233b"/><circle cx="67" cy="47" r="6.5" fill="#14233b"/><circle cx="35.4" cy="44.4" r="2.5" fill="#fff"/><circle cx="69.4" cy="44.4" r="2.5" fill="#fff"/></g><ellipse class="lid" cx="32" cy="47" rx="11.5" ry="11.5" fill="#f3d9dc"/><ellipse class="lid" cx="68" cy="47" rx="11.5" ry="11.5" fill="#f3d9dc"/>'}<g ${m==='sad'?'':'transform="translate(0 5)"'}><path d="M37 68c0 26 26 26 26 0z" fill="#23232b"/>${m==='sad'?'':'<path d="M43 80c3 8 11 8 14 0z" fill="#ff8fa0"/>'}</g><path d="M50 40c16 0 21 12 18 24-2 11-11 20-18 27-7-7-16-16-18-27-3-12 2-24 18-24z" fill="#fff3d6"/><path d="M50 40c16 0 21 12 18 24-2 11-11 20-18 27 5-14 8-34 0-51z" fill="#d9bf8c" opacity=".6"/><path d="M50 91c-3-3-7-7-10-11 6 2 14 2 20 0-3 4-7 8-10 11z" fill="#3a3540"/><circle cx="44" cy="47" r="1.8" fill="#8f7a55"/><circle cx="56" cy="47" r="1.8" fill="#8f7a55"/>`;
+const head=m=>`<svg viewBox="0 -12 100 112" aria-hidden="true">${face(m)}</svg>`;
+const plume=(c,full,shine)=>full?`<path d="M0-40C-25-110-26-200 0-252 26-200 25-110 0-40z" fill="${c}"/><path d="M0-40C25-110 26-200 0-252 9-190 8-110 0-40z" fill="#0000002b"/><path d="M0-60C-5-120-5-190 0-244" fill="none" stroke="#ffffffa0" stroke-width="3"/><path d="M-2-100l-15-18M-2-130l-18-20M-2-160l-17-20M-2-190l-13-18M2-100l15-18M2-130l18-20M2-160l17-20M2-190l13-18" stroke="#ffffff45" stroke-width="2.5" stroke-linecap="round"/>${shine?`<circle cy="-206" r="13" fill="#fff"/><path d="M0-217l3.2 7.2 7.8.8-5.8 5.2 1.7 7.6-6.9-4-6.9 4 1.7-7.6-5.8-5.2 7.8-.8z" fill="${Y}" stroke="#a87400"/>`:''}`:`<path d="M0-40C-25-110-26-200 0-252 26-200 25-110 0-40z" fill="var(--fi)" fill-opacity=".5" stroke="${c}" stroke-width="3" stroke-dasharray="9 6"/>`;
+const cloud='<path d="M20 50a18 18 0 0 1 4-35 26 26 0 0 1 48-4 20 20 0 0 1 34 14 14 14 0 0 1-4 25z"/>';
+const jungle=(a,b)=>{let o='',s=7;const n=()=>(s=s*16807%2147483647)/2147483647;for(let x=-20;x<680;x+=34)o+=`<circle cx="${x+n()*20}" cy="${a+n()*20}" r="${26+n()*20}"/>`;return `<g fill="${b}">${o}<rect x="-20" y="${a+10}" width="700" height="200"/></g>`};
+const leaf=(x,y,r,s,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C-34-30-38-96 0-150 38-96 34-30 0 0z" fill="${c}"/><path d="M0 0C34-30 38-96 0-150z" fill="#00000026"/><path d="M0 0V-138M0-30l-20-18M0-30l20-18M0-60l-24-22M0-60l24-22M0-90l-19-20M0-90l19-20" stroke="#ffffff38" stroke-width="3" fill="none"/></g>`;
+let fresh='';
+function macaw(){let f='',rays='';S.forEach((s,i)=>{const a=-110+i*220/15,on=st.stars[s.id]||0;f+=`<g class="f ${fresh===s.id?'new':''}" data-go="stop-${s.id}" transform="translate(320 338) rotate(${a})"><title>${s.n}</title><g>${plume(s.c,on,on===3)}</g></g>`});
+for(let i=0;i<16;i++)rays+=`<path d="M320 338L${320+900*Math.cos(i*.3927)} ${338+900*Math.sin(i*.3927)}L${320+900*Math.cos(i*.3927+.19)} ${338+900*Math.sin(i*.3927+.19)}z"/>`;
+let sc='';for(let y=0;y<5;y++)for(let x=-2+y%2*.5;x<=2;x++)sc+=`<path d="M${311+x*22} ${300+y*24}q9 11 18 0"/>`;
+const wing='<path d="M250 350c-10 36-14 70-2 108 9-22 14-60 14-96z" fill="#1a3f9c"/><path d="M240 350c-14 32-20 60-14 92 13-16 22-50 24-84z" fill="#2357c6"/><path d="M264 356c-8 36-6 72 4 102 9-26 12-64 8-96z" fill="#2f6be0"/><path d="M236 322c-8 18-12 34-10 52q8 4 14-2 8 8 16 0 10 6 18-4l10-40z" fill="#ffc928"/><path d="M226 374q8 4 14-2 8 8 16 0 10 6 18-4l2-10c-18 8-34 8-50 6z" fill="#00000018"/><path d="M276 264c-28 12-42 36-44 66q8 8 16 0 8 8 16 0 8 6 16-4l8-30z" fill="#b5162f"/>';
+const all=won()===16&&S.every(s=>st.stars[s.id]===3);
+return `<svg viewBox="0 0 640 590" role="img" aria-label="Lapa the macaw. ${won()} of 16 feathers found."><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="var(--s1)"/><stop offset=".6" stop-color="var(--s2)"/><stop offset=".85" stop-color="var(--s3)"/></linearGradient></defs><rect x="-20" y="-600" width="680" height="602" fill="var(--s1)"/><rect x="-20" width="680" height="540" fill="url(#sk)"/><g fill="#ffffff" opacity=".13">${rays}</g><circle cx="548" cy="78" r="42" fill="var(--sun)"/><circle cx="548" cy="78" r="60" fill="var(--sun)" opacity=".25"/><g fill="#fff" opacity=".8"><g transform="translate(22 46)">${cloud}</g><g transform="translate(452 128) scale(.7)">${cloud}</g><g transform="translate(250 -70) scale(.9)">${cloud}</g><g transform="translate(60 -150) scale(.6)">${cloud}</g></g>
+<path d="M-10 430 130 236q14-10 30 0L330 430z" fill="var(--m1)"/><path d="M146 231q8 0 14 5l170 194H210z" fill="#00000018"/><path d="M130 236q14-10 30 0l20 23-16 14-14-12-14 16-16-10-8 6z" fill="#fff" opacity=".7"/>${jungle(404,'var(--m2)')}${jungle(438,'var(--m3)')}
+${f}<path d="M-10 462c170-22 320 16 660-10v28c-260 20-480-18-660 8z" fill="#6b3f1e"/><path d="M-10 462c170-22 320 16 660-10v9c-280 20-480-16-660 8z" fill="#a06a38"/>${jungle(526,'var(--m4)')}
+<g class="bird"><g>${wing}</g><g transform="translate(640 0) scale(-1 1)">${wing}</g><path d="M320 238c58 0 82 66 76 130-4 52-34 92-76 92s-72-40-76-92c-6-64 18-130 76-130z" fill="${R}"/><path d="M320 238c58 0 82 66 76 130-4 52-34 92-76 92 32-20 48-60 48-110s-16-96-48-112z" fill="#00000022"/><g fill="none" stroke="#ff7585" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round">${sc}</g><g transform="translate(240 152) scale(1.6)">${face('happy')}</g>${all?'<path d="M276 160l-8-44 26 20 26-32 26 32 26-20-8 44z" fill="#ffc928" stroke="#a87400" stroke-width="4" stroke-linejoin="round"/>':''}</g>
+<path d="M286 450q-8 18-18 24m22-24q-2 18-4 28m8-28q8 14 12 20M354 450q8 18 18 24m-22-24q2 18 4 28m-8-28q-8 14-12 20" stroke="#2e2b33" stroke-width="8" stroke-linecap="round" fill="none"/>
+${leaf(-6,598,28,1.05,'#1f8f4e')}${leaf(24,606,62,.95,'#34a853')}${leaf(-14,590,-8,1,'#157a41')}${leaf(650,598,-28,1.05,'#1f8f4e')}${leaf(618,606,-62,.95,'#34a853')}${leaf(656,590,8,1,'#157a41')}</svg>`}
+const RANK=[[16,'Sky Queen'],[12,'High Flyer'],[8,'Flyer'],[4,'Fledgling'],[0,'Hatchling']];
+const HELLO=[['¡Hola!','Spanish'],['Bonjour !','French'],['Kaixo!','Basque'],['Salve!','Latin'],['Bonjou!','Haitian Creole'],['Marhaba!','Arabic'],['¡Pura vida!','Costa Rica']];let hi=0;
+const world=(c,ic,on='#fff')=>{document.body.className='world';document.body.style.setProperty('--c',c);document.body.style.setProperty('--on',on);return ic?`<svg class="wm" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ic}</svg>`:''};
+const bob=(p)=>`<div class="bar"><i style="width:${p}%">${head('happy')}</i></div>`;
+const wz=(s)=>world(s.c,s.ic,s.road===2?'#2b2000':'#fff');
+const won=()=>S.filter(s=>st.stars[s.id]).length;
+/* Views */
+let clean=()=>{};
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+function top(t,extra=''){return `<div class="top"><button class="pill" data-go="home">← Nest</button><h2>${t}</h2><span class="sp"></span>${extra}<span class="pill" id="seeds">Seeds: ${st.seeds}</span></div>`}
+const seed=n=>{st.seeds+=n;save();const e=document.getElementById('seeds');if(e)e.textContent='Seeds: '+st.seeds};
+function home(){const nx=S.find(s=>!st.stars[s.id])||S.find(s=>st.stars[s.id]<3);let i=0;
+const rank=RANK.find(x=>won()>=x[0])[1];
+$.innerHTML=`<div class="top"><h1>Lapa’s Lost Feathers</h1><span class="sp"></span><span class="pill">${rank}</span><span class="pill">Feathers: ${won()}/16</span><span class="pill">Seeds: ${st.seeds}</span><button class="pill" id="mute">Sound: ${st.mute?'off':'on'}</button></div>
+<p class="lede">Lapa the macaw speaks every language, but the wind took her feathers. Learn at a stop and win one back. Three stars make it shine.</p>
+<div class="home"><div class="scene">${macaw()}<div class="hi">${nx?`<button class="go" data-go="stop-${nx.id}">${won()?'Next stop':'Start'}: ${nx.n}</button>`:'<button class="go" data-go="flight">Take the Big Flight</button>'}</div></div>
+<div>${ROADS.map((r,k)=>`<div class="road"><div><h2>${r[0]}</h2><small>${r[1]}</small></div><div class="stops ${r[2]===4?'four':''}">${S.filter(s=>s.road===k).map(s=>`<button class="stop ${k===2?'y':''} ${s===nx?'here':''}" style="--c:${s.c}" data-go="stop-${s.id}">${s===nx?`<span class="me">${head('happy')}</span>`:''}<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${s.ic}</svg><b>${s.n}</b><span>${st.stars[s.id]?`<span class="stars" style="font-size:17px" aria-label="${st.stars[s.id]} of 3 stars">${star(st.stars[s.id])}</span>`:s.w}</span></button>`).join('')}</div></div>`).join('')}</div></div>
+<h2 style="margin:22px 0 10px">Game time</h2><div class="games">
+<button class="gm" style="--c:#1a6cb5" data-go="rush"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M4 22a20 18 0 0 1 40 0q-5-4-10 0-5-4-10 0-5-4-10 0-5-4-10 0zM8 23l12 14h8l12-14-3-1-11 13h-4L11 22zM16 36h16v9H16z"/></svg><h3>Word Rush</h3><p>Words fall from the sky! Send each one to its language before it lands.</p><i>Best: Spanish ${st.rush.sp}, French ${st.rush.fr}</i></button>
+<button class="gm" style="--c:#b8480c" data-go="lineup"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M4 36h10v8H4zM19 24h10v20H19zM34 8h10v36H34z"/></svg><h3>Line It Up</h3><p>Six events are mixed up. Tap them in order, oldest first.</p><i>Perfect rounds: ${st.tl}</i></button>
+<button class="gm" style="--c:#8a2f8f" data-go="explain"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M4 6h40v26H24L12 44V32H4z"/></svg><h3>Explain It</h3><p>Write your reason. Key ideas light up as you type them.</p><i>Done: ${Object.keys(st.ex).length} of ${EX.length}</i></button>
+<button class="gm" style="--c:#c31d38" data-go="flight"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 2l14 18H28v24h-8V20H10z"/></svg><h3>The Big Flight</h3><p>Fifteen questions from every stop. How high can Lapa fly?</p><i>Best: ${st.flight} of 15</i></button></div>
+<div class="foot mini"><span>Global Studies 6, second partial. Your feathers stay saved on this device. Study your notes and class slides too.</span><button class="pill mini" id="reset">Start over</button></div>`;
+fresh='';const sc=$.querySelector('.scene'),bd=sc.querySelector('.bird');bd.style.cursor='pointer';
+bd.onclick=()=>{sc.querySelector('.bubble')?.remove();const w=HELLO[hi++%HELLO.length];const bb=el(`<div class="bubble" role="status">${w[0]}<small>${w[1]}</small></div>`,sc);beep(1);setTimeout(()=>bb.remove(),2200)};
+document.getElementById('mute').onclick=()=>{st.mute=!st.mute;save();home()};
+const rs=document.getElementById('reset');rs.onclick=()=>{if(rs.dataset.y){st={stars:{},seeds:0,miss:{},rush:{sp:0,fr:0},flight:0,ex:{},tl:0,mute:st.mute};save();home();scrollTo(0,0)}else{rs.dataset.y=1;rs.textContent='Tap again to erase everything'}}}
+function stopView(s){let k=0,open;
+const card=()=>{const c=s.cards[k];open=0;$.innerHTML=`<div class="play" style="--c:${s.c}">${wz(s)}${top(s.n)}<div class="row"><span>Learn ${k+1} of ${s.cards.length}</span>${bob((k+1)/s.cards.length*100)}</div>
+<div class="panel"><h2 style="margin-bottom:12px">${c[0]}</h2><p class="fact">${it(c[1]).replace(/\{\{(.+?)\}\}/g,'<button class="hid" aria-label="Hidden word. Tap to uncover.">$1</button>')}</p><p style="margin-top:14px;color:var(--mute)" id="tip">Guess each hidden word. Then tap its feather to check.</p><div class="row" style="margin-top:18px">${k?'<button class="go alt" id="bk">Back</button>':''}<button class="go" id="nx">${k<s.cards.length-1?'Next':'Play!'}</button>${c[2]&&voices(c[2][0][1]).length?'<button class="go alt" id="hear">Hear it</button>':''}<button class="pill" id="skip" style="background:var(--soft)">Skip to the game</button></div></div></div>`;
+const hs=[...$.querySelectorAll('.hid')];hs.forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');b.removeAttribute('aria-label');beep(1);seed(1);if(++open===hs.length)document.getElementById('tip').textContent='All uncovered! Read it once more out loud.'});
+document.getElementById('nx').onclick=()=>{const left=hs.filter(b=>!b.classList.contains('on'));if(left.length){left.forEach(b=>b.classList.add('on'));document.getElementById('tip').textContent='Here are the words you skipped. Read them, then go on.';return}if(++k<s.cards.length)card();else begin()};
+const b=document.getElementById('bk');if(b)b.onclick=()=>{k--;card()};document.getElementById('skip').onclick=begin;
+const h=document.getElementById('hear');if(h)h.onclick=()=>speak(...c[2][0])};
+const begin=()=>runner(s.g,s.n,s.c,(m,t)=>{const r=m/t,n=r<=.12?3:r<=.35?2:1,first=!st.stars[s.id];if(n>(st.stars[s.id]||0))fresh=s.id;st.stars[s.id]=Math.max(n,st.stars[s.id]||0);seed(n*5);save();beep(2);confetti();const i=S.indexOf(s),nx=S[i+1];
+$.innerHTML=`<div class="play">${wz(s)}${top(s.n)}<div class="panel center" style="text-align:center"><svg class="ft" viewBox="-32 -256 64 222" aria-hidden="true">${plume(s.c,1,n===3)}</svg><h2 style="margin-top:14px">${first?'You won a feather!':'Nice flying!'}</h2><div class="stars big" aria-label="${n} of 3 stars">${star(n)}</div><p>${m?`You missed ${m} of ${t}. ${n<3?'Play again for a shining feather.':'So close to perfect!'}`:'Perfect! Not one miss.'}</p><div class="note"><b>Just for fun:</b> ${s.fun}</div><div class="row center">${nx?`<button class="go" data-go="stop-${nx.id}">Next: ${nx.n}</button>`:''}<button class="go alt" id="ag">Play again</button><button class="go alt" data-go="home">Back to the nest</button></div></div></div>`;
+document.getElementById('ag').onclick=()=>stopView(s)});card()}
+/* Runner: plays a list of games, retries the missed questions once */
+function runner(list,title,col,end,flight){let q=[...list],i=0,miss=0,tot=0;const seen=new Set();
+let alt=0;const SKY=['#1d7a48','#16788f','#1a6cb5','#2a55b8','#3a3aa0','#2b2470','#150f45'];const deco=()=>{if(!flight)return list[0].st?wz(list[0].st):world(col,'');const h=tot-miss;let s=11;const n=()=>(s=s*16807%2147483647)/2147483647;const wm=world(SKY[Math.min(6,Math.floor(h/2.2))],'');return wm+`<div class="clouds"><div style="translate:0 ${alt*4}vh">${Array.from({length:14},()=>`<svg viewBox="0 0 124 52" style="left:${n()*100-8}%;top:${n()*100}%;width:${90+n()*130}px;opacity:${.12+n()*.22}">${cloud}</svg>`).join('')}${Array.from({length:40},()=>`<svg viewBox="0 0 4 4" style="left:${n()*100}%;top:${n()*100}%;width:5px;opacity:${h>8?.9:0}"><circle cx="2" cy="2" r="2"/></svg>`).join('')}</div></div>`};
+const step=()=>{if(i>=q.length)return end(miss,tot);const g=q[i],re=seen.has(g.id);seen.add(g.id);
+$.innerHTML=`<div class="play" style="--c:${col}">${deco()}${top(title)}<div class="row"><span>${flight?`Height: ${tot-miss} clouds`:`Game ${i+1} of ${q.length}`}</span>${bob(i/q.length*100)}</div><div class="panel" id="p">${re?'<p style="color:var(--mute)">Try this one again.</p>':''}<p class="q">${g.q}</p><div id="b"></div></div></div>`;
+const box=document.getElementById('b');scrollTo(0,0);const cl=$.querySelector('.clouds>div');if(cl){alt=tot-miss;requestAnimationFrame(()=>requestAnimationFrame(()=>cl.style.translate=`0 ${alt*4}vh`))}
+const done=(m,n,why)=>{if(!re){tot+=n;miss+=Math.min(m,n);if(m){st.miss[g.id]=1}else delete st.miss[g.id];if(m&&['mc','tf','tiles','num','silent'].includes(g.k)&&!flight)q.push(g)}else if(!m)delete st.miss[g.id];
+seed(m?1:3);beep(!m);const ok=!m;const f=el(`<div class="fb ${ok?'g':'r'}" role="status">${head(ok?'happy':n>1?'ok':'sad')}<div><b>${ok?['Great!','You got it!','Super!','Squawk! Yes!'][rnd(4)]:n>1?'Finished!':'Not yet.'}</b><p>${why||(ok?'':n>1?`${m} ${m===1?'miss':'misses'} this time.`:'')}</p></div><button class="go">Next</button></div>`,document.getElementById('p'));const bt=f.querySelector('button');bt.onclick=()=>{i++;step()};bt.focus({preventScroll:true});f.scrollIntoView({block:'nearest'})};
+G[g.k](g,box,done)};step()}
+const puff=d=>{if(still)return;const k=d.parentNode,a=d.getBoundingClientRect(),b=k.getBoundingClientRect();for(let i=0;i<9;i++){const p=el(`<i style="position:absolute;width:10px;height:28px;border-radius:50%;background:${C[rnd(16)]};left:${a.left-b.left+a.width/2}px;top:${a.top-b.top+60}px"></i>`,k);p.animate([{transform:'none',opacity:1},{transform:`translate(${rnd(260)-130}px,${rnd(160)-110}px) rotate(${rnd(720)}deg)`,opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>p.remove()}};
+const bad=e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');beep(0)};
+const G={
+mc(g,b,done){b.className='opts';shuf(g.o).forEach(o=>{const e=el(`<button class="opt">${o}</button>`,b);e.onclick=()=>{const ok=o===g.o[0];[...b.children].forEach(x=>{x.disabled=true;if(x.textContent===g.o[0])x.classList.add('ok')});if(!ok)e.classList.add('no');done(ok?0:1,1,g.why)}})},
+tf(g,b,done){b.className='two';[['True',true],['False',false]].forEach(([t,v])=>{const e=el(`<button class="opt tf" style="--c:${v?'#1a6cb5':'#8a2f8f'}">${t}</button>`,b);e.onclick=()=>{const ok=v===g.a;[...b.children].forEach(x=>{x.disabled=true;if((x.textContent==='True')===g.a)x.classList.add('ok')});if(!ok)e.classList.add('no');done(ok?0:1,1,g.why)}})},
+tiles(g,b,done){const L=[...g.a].filter(c=>c!=='-');let k=0,m=0;const sl=el('<div class="slots"></div>',b);const ss=[...g.a].map(c=>{const e=el(`<div class="s">${c==='-'?'-':''}</div>`,sl);if(c==='-')e.style.cssText='border:0;width:16px';return c==='-'?null:e}).filter(Boolean);const tl=el('<div class="tiles"></div>',b);let mix=shuf(L);if(mix.join()===L.join())mix.reverse();
+mix.forEach(c=>{const e=el(`<button class="t">${c}</button>`,tl);e.onclick=()=>{if(c===L[k]){ss[k].textContent=c;e.disabled=true;k++;if(k===L.length)done(m>2?1:0,1,m>2?`The word is ${g.a}. Say the letters once.`:m?'Good spelling!':'Perfect spelling!')}else{m++;bad(e)}}});
+const pl=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();const kd=e=>{if(!b.isConnected)return removeEventListener('keydown',kd);if(e.ctrlKey||e.metaKey||e.altKey||e.key.length>1||k>=L.length||!/[a-z]/i.test(pl(e.key)))return;const t=[...tl.children].find(x=>!x.disabled&&pl(x.textContent)===pl(e.key)&&(pl(x.textContent)!==pl(L[k])||x.textContent===L[k]));if(t)t.click();else{m++;bad(tl)}};addEventListener('keydown',kd);
+const h=el('<div class="row center" style="margin-top:16px"><button class="pill" style="background:var(--soft)">Give me a letter</button></div>',b).firstElementChild;h.onclick=()=>{if(k>=L.length)return;m++;const t=[...tl.children].find(x=>!x.disabled&&x.textContent===L[k]);t.click()}},
+sort(g,b,done){const its=shuf(g.i);let k=0,m=0;const w=el('<div class="word"></div>',b),gl=el('<div class="gloss"></div>',b),bs=el('<div class="buckets"></div>',b);const pal=[R,B,'#1d7f4a',Y];
+const show=()=>{w.style.animation='none';void w.offsetWidth;w.style.animation='';w.textContent=its[k][0];gl.textContent=its[k][1]||' '};
+g.b.forEach((n,j)=>{const e=el(`<button class="bk" style="--c:${pal[j]}">${n}<small></small></button>`,bs);const sm=e.querySelector('small');e.onclick=()=>{if(k>=its.length)return;if(its[k][2]===j){sm.textContent+=(sm.textContent?', ':'')+its[k][0];beep(1);k++;if(k<its.length)show();else{w.textContent='All sorted!';gl.textContent=' ';[...bs.children].forEach(x=>x.disabled=true);done(m,its.length)}}else{m++;bad(e)}}});show()},
+match(g,b,done){b.className='two';const l=el('<div class="opts"></div>',b),r=el('<div class="opts"></div>',b);let sel=null,k=0,m=0;
+shuf(g.p).forEach(p=>{const e=el(`<button class="opt">${p[0]}</button>`,l);e._p=p;e.onclick=()=>{[...l.children].forEach(x=>x.classList.remove('sel'));e.classList.add('sel');sel=e}});
+shuf(g.p).forEach(p=>{const e=el(`<button class="opt">${p[1]}</button>`,r);e.onclick=()=>{if(!sel)return bad(l);if(sel._p===p){[sel,e].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});sel=null;beep(1);if(++k===g.p.length)done(m,k)}else{m++;bad(e)}}})},
+order(g,b,done){const ol=el('<ol class="line"></ol>',b),o=el('<div class="opts"></div>',b);let k=0,m=0;shuf(g.i).forEach(x=>{const e=el(`<button class="opt">${x[1]}</button>`,o);e.onclick=()=>{if(x===g.i[k]){el(`<li><b>${x[0]}</b><span>${x[1]}</span></li>`,ol);e.remove();beep(1);if(++k===g.i.length)done(m,k)}else{m++;bad(e)}}})},
+num(g,b,done){const P=[[60,'soixante','60'],[80,'quatre-vingt','four twenties'],[10,'dix','10'],[9,'neuf','9']];let k=0,m=0,sum=0;el(`<div class="word">${g.n}</div>`,b);const out=el('<div class="gloss" style="font-size:20px">?</div>',b),bs=el('<div class="buckets"></div>',b);let said=[];
+P.forEach((p,j)=>{const e=el(`<button class="bk" style="--c:${[B,'#1f78c9','#6a3fb5','#4a4fc4'][j]}">${p[1]}<small>${p[2]}</small></button>`,bs);e.onclick=()=>{if(k>=g.a.length)return;if(g.a[k]===p[0]){said.push(p[1]);sum+=p[0];out.textContent=said.join('-')+' = '+sum;beep(1);if(++k===g.a.length){[...bs.children].forEach(x=>x.disabled=true);done(m?1:0,1,`${g.n} is ${said.join('-')}.`)}}else{m++;bad(e)}}})},
+silent(g,b,done){let k=0,m=0;const d=el('<div class="tiles"></div>',b);[...g.w].forEach((c,j)=>{const e=el(`<button class="t" style="text-transform:none">${c}</button>`,d);e.onclick=()=>{if(g.s.includes(j)){e.disabled=true;beep(1);if(++k===g.s.length)done(m?1:0,1,g.why)}else{m++;bad(e)}}})}};
+/* Extra games */
+function flight(){const pool=S.flatMap(s=>s.g).filter(g=>['mc','tf','tiles','num','silent'].includes(g.k)),old=shuf(pool.filter(g=>st.miss[g.id])).slice(0,7),pick=[];
+for(const s of shuf(S)){const c=shuf(s.g.filter(g=>pool.includes(g)&&!old.includes(g)));if(c[0]&&pick.length+old.length<15)pick.push(c[0])}
+const list=shuf([...old,...pick]);runner(list,'The Big Flight',R,(m,t)=>{const sc=t-m;const wasBest=sc>st.flight;st.flight=Math.max(st.flight,sc);save();if(sc>=12){confetti();beep(2)}const weak=[...new Set(list.filter(g=>st.miss[g.id]).map(g=>g.st))];
+$.innerHTML=`<div class="play">${world('#2b2470','')}${top('The Big Flight')}<div class="panel" style="text-align:center"><div style="width:130px;margin:0 auto">${head('happy')}</div><h2>Lapa flew ${sc} of ${t} clouds high!</h2><p>${sc===t?'She touched the sun!':sc>=12?'Wow, you are nearly ready.':sc>=8?'Good flight. A little more practice!':'Every flight makes the wings stronger.'}${wasBest?' A new best!':''}</p>${weak.length?`<div class="note"><b>Visit these stops again:</b><div class="row center" style="margin-top:10px">${weak.map(s=>`<button class="pill" data-go="stop-${s.id}" style="background:var(--card);white-space:normal">${s.n}</button>`).join('')}</div></div>`:'<div class="note">Nothing to fix. You know your languages!</div>'}<div class="row center"><button class="go" id="ag">Fly again</button><button class="go alt" data-go="home">Back to the nest</button></div></div></div>`;document.getElementById('ag').onclick=flight},true)}
+function lineup(){const ev=shuf(TL).slice(0,6),g={id:'tl',k:'order',q:'Tap the events in order, from the oldest to the newest.',i:TL.filter(e=>ev.includes(e))};
+runner([g],'Line It Up','#b8480c',m=>{if(!m){st.tl++;confetti();beep(2)}save();$.innerHTML=`<div class="play">${world('#b8480c','')}${top('Line It Up')}<div class="panel" style="text-align:center"><h2>${m?`In order, with ${m} ${m===1?'slip':'slips'}.`:'A perfect line!'}</h2><ol class="line" style="text-align:left;margin-top:16px">${g.i.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol><div class="row center"><button class="go" id="ag">Six new events</button><button class="go alt" data-go="home">Back to the nest</button></div></div></div>`;delete st.miss.tl;document.getElementById('ag').onclick=lineup})}
+function rush(){let on=false,raf=0;clean=()=>{on=false;cancelAnimationFrame(raf)};
+const menu=msg=>{$.innerHTML=`<div class="play">${world('#1a6cb5','')}${top('Word Rush')}<div class="panel" style="text-align:center"><div style="width:120px;margin:0 auto">${head('happy')}</div><h2>${msg||'Where is each word from?'}</h2><p style="margin:10px 0 18px">A word falls from the sky. Tap its language before it lands. You have three lives. It gets faster!</p><div class="row center"><button class="go" id="sp">Spanish words</button><button class="go" id="fr" style="background:var(--blue);box-shadow:0 5px 0 #143a8c">French words</button></div><p style="margin-top:16px">Best: Spanish ${st.rush.sp}, French ${st.rush.fr}</p></div></div>`;
+['sp','fr'].forEach(k=>document.getElementById(k).onclick=()=>start(k))};
+const start=k=>{const D=RUSH[k];let score=0,lives=3,combo=0,bag=[],cur,y=0,last=0,lock=false;on=true;const cs=[R,B,'#1d7f4a','#b85a00','#6a3fb5','#8a2f8f','#7a4a24'];
+$.innerHTML=`<div class="play">${world('#1a6cb5','')}${top('Word Rush')}<div class="row"><span class="pill" id="sc">Score: 0</span><span class="pill" id="lv">Lives: ♥♥♥</span><span id="cm" class="disp" style="color:var(--gold);font-size:22px"></span></div>${still?'<div class="bar" style="margin-top:12px"><i id="tb"></i></div>':''}<div class="sky"><svg viewBox="0 0 640 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${jungle(60,'var(--m2)')}${jungle(90,'var(--m3)')}${jungle(122,'var(--m4)')}</svg><div class="drop"></div></div><div class="buckets rb">${D.b.map((n,j)=>`<button class="bk" style="--c:${cs[j]}" data-j="${j}">${n}</button>`).join('')}</div><p id="say" role="status" style="min-height:2em;margin-top:12px;text-align:center"></p></div>`;
+const d=$.querySelector('.drop'),H=$.querySelector('.sky').clientHeight-150,tb=document.getElementById('tb'),say=document.getElementById('say'),cm=document.getElementById('cm');
+const next=()=>{if(!on)return;if(!bag.length)bag=shuf(D.w);cur=bag.pop();y=0;last=0;lock=false;d.classList.remove('miss');d.innerHTML=`<svg viewBox="0 0 120 64" aria-hidden="true"><path d="M4 36a56 34 0 0 1 112 0q-9-8-19 0-9-8-18 0-9-8-19 0-9-8-19 0-9-8-18 0-10-8-19 0z" fill="${R}"/><path d="M41 36C42 18 50 4 60 2c10 2 18 16 19 34q-10-8-19 0-9-8-19 0z" fill="${Y}"/><path d="M5 37l40 27M41 37l12 27M79 37L67 64M115 37L75 64" stroke="#fff" stroke-width="2"/></svg><div>${cur[0]}<small>${cur[1]}</small></div>`};
+const lose=t=>{lock=true;combo=0;cm.textContent='';lives--;beep(0);d.classList.add('miss');document.getElementById('lv').textContent='Lives: '+'♥'.repeat(lives)+'♡'.repeat(3-lives);say.textContent=`${cur[0]} is from ${D.b[cur[2]]}.`;setTimeout(()=>{if(!on)return;if(lives<=0)over();else next()},1500)};
+const over=()=>{clean();const nb=score>st.rush[k];st.rush[k]=Math.max(st.rush[k],score);seed(Math.ceil(score/2));save();if(nb){confetti();beep(2)}menu(`You caught ${score} ${score===1?'word':'words'}!${nb?' A new best!':''}`)};
+const tick=t=>{if(!on)return;if(!lock){if(last)y+=Math.min(t-last,60)/Math.max(2600,7500-score*170);last=t;d.style.transform=`translateY(${still?0:Math.min(y,1)*H}px)`;if(tb)tb.style.width=(1-Math.min(y,1))*100+'%';if(y>=1)lose()}else last=0;raf=requestAnimationFrame(tick)};
+$.querySelectorAll('.bk').forEach(e=>e.onclick=()=>{if(lock||!on)return;if(+e.dataset.j===cur[2]){score++;combo++;beep(1);puff(d);document.getElementById('sc').textContent='Score: '+score;cm.textContent=combo>2?`${combo} in a row!`:'';say.textContent='';next()}else{bad(e);lose()}});
+next();raf=requestAnimationFrame(tick)};menu()}
+function explain(){let k=EX.findIndex((e,i)=>!st.ex[i]);if(k<0)k=0;const drafts={};const draw=()=>{const e=EX[k];$.innerHTML=`<div class="play">${world('#7a2880','<path d="M4 6h40v26H24L12 44V32H4z"/>')}${top('Explain It')}<div class="row"><span>Question ${k+1} of ${EX.length}</span>${bob(Object.keys(st.ex).length/EX.length*100)}</div><div class="panel"><p class="q">${e[0]}</p><label for="tx">Write one, two or three sentences in English.</label><textarea id="tx" style="margin-top:6px"></textarea><div class="keys">${e[1].map(()=>'<span class="key">Key idea: ?</span>').join('')}</div><p id="m" role="status" style="color:var(--mute)">Each key idea lights up when Lapa hears it.</p><div class="row" style="margin-top:14px"><button class="go" id="sh">Show an answer</button><button class="go alt" id="pv">Back</button><button class="go alt" id="nx">Next question</button></div><div id="an"></div></div></div>`;
+let shown=0;const ks=[...$.querySelectorAll('.key')],m=document.getElementById('m'),tx=document.getElementById('tx');
+tx.oninput=()=>{const v=drafts[k]=tx.value;let n=0;e[1].forEach((x,i)=>{const on=x[1].test(v);if(on){n++;if(!ks[i].classList.contains('on'))beep(1)}ks[i].classList.toggle('on',on);ks[i].textContent=on||shown?x[0]:'Key idea: ?'});if(n===ks.length&&v.trim().split(/\s+/).length>7){if(!st.ex[k]){st.ex[k]=1;seed(10);beep(2);confetti()}m.textContent='You have every key idea! Now read it out loud. Does it make sense?'}else m.textContent=n?`${n} of ${ks.length} key ideas. Keep going!`:'Each key idea lights up when Lapa hears it.'};
+document.getElementById('sh').onclick=()=>{shown=1;ks.forEach((x,i)=>x.textContent=e[1][i][0]);document.getElementById('an').innerHTML=`<div class="note"><b>One good answer:</b> ${e[2]} <br>Cover it and write it again in your own words.</div>`};
+document.getElementById('nx').onclick=()=>{k=(k+1)%EX.length;draw()};document.getElementById('pv').onclick=()=>{k=(k+EX.length-1)%EX.length;draw()};if(drafts[k]){tx.value=drafts[k];tx.oninput()}};draw()}
+function route(){clean();clean=()=>{};try{speechSynthesis.cancel()}catch(e){}document.body.className='';document.body.removeAttribute('style');const h=location.hash.slice(1);const s=S.find(x=>'stop-'+x.id===h);scrollTo(0,0);if(s)stopView(s);else({rush,lineup,explain,flight})[h]?.()??(['rush','lineup','explain','flight'].includes(h)||home())}
+$.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+addEventListener('hashchange',route);
+if(!still)addEventListener('pointermove',e=>{document.querySelectorAll('.pu').forEach(p=>{const r=p.ownerSVGElement.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,k=Math.hypot(x,y)||1,m=Math.min(3,k/40);p.setAttribute('transform',`translate(${x/k*m} ${y/k*m})`)})},{passive:true});
+const start=d=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)st={...st,...o}}catch(e){}if(d&&d.stars)st={...st,...d};route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+</script></body></html>
