@@ -345,6 +345,7 @@ const $=document.getElementById('app'),KEY='lapa6';
 let st={stars:{},seeds:0,miss:{},rush:{sp:0,fr:0},flight:0,ex:{},tl:0,mute:false};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const mix=(a,ref)=>{let x;do x=shuf(a);while(a.length>1&&x.filter((y,i)=>y===ref[i]).length>(a.length>2?1:0));return x};
 const it=t=>t.replace(/\*(.+?)\*/g,'<em>$1</em>');
 const el=(h,p)=>{const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;if(p)p.append(n);return n};
 const star=n=>'★'.repeat(n)+'☆'.repeat(3-n);
@@ -430,9 +431,9 @@ sort(g,b,done){const its=shuf(g.i);let k=0,m=0;const w=el('<div class="word"></d
 const show=()=>{w.style.animation='none';void w.offsetWidth;w.style.animation='';w.textContent=its[k][0];gl.textContent=its[k][1]||' '};
 g.b.forEach((n,j)=>{const e=el(`<button class="bk" style="--c:${pal[j]}">${n}<small></small></button>`,bs);const sm=e.querySelector('small');e.onclick=()=>{if(k>=its.length)return;if(its[k][2]===j){sm.textContent+=(sm.textContent?', ':'')+its[k][0];beep(1);k++;if(k<its.length)show();else{w.textContent='All sorted!';gl.textContent=' ';[...bs.children].forEach(x=>x.disabled=true);done(m,its.length)}}else{m++;bad(e)}}});show()},
 match(g,b,done){b.className='two';const l=el('<div class="opts"></div>',b),r=el('<div class="opts"></div>',b);let sel=null,k=0,m=0;
-shuf(g.p).forEach(p=>{const e=el(`<button class="opt">${p[0]}</button>`,l);e._p=p;e.onclick=()=>{[...l.children].forEach(x=>x.classList.remove('sel'));e.classList.add('sel');sel=e}});
-shuf(g.p).forEach(p=>{const e=el(`<button class="opt">${p[1]}</button>`,r);e.onclick=()=>{if(!sel)return bad(l);if(sel._p===p){[sel,e].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});sel=null;beep(1);if(++k===g.p.length)done(m,k)}else{m++;bad(e)}}})},
-order(g,b,done){const ol=el('<ol class="line"></ol>',b),o=el('<div class="opts"></div>',b);let k=0,m=0;shuf(g.i).forEach(x=>{const e=el(`<button class="opt">${x[1]}</button>`,o);e.onclick=()=>{if(x===g.i[k]){el(`<li><b>${x[0]}</b><span>${x[1]}</span></li>`,ol);e.remove();beep(1);if(++k===g.i.length)done(m,k)}else{m++;bad(e)}}})},
+const left=shuf(g.p);left.forEach(p=>{const e=el(`<button class="opt">${p[0]}</button>`,l);e._p=p;e.onclick=()=>{[...l.children].forEach(x=>x.classList.remove('sel'));e.classList.add('sel');sel=e}});
+mix(g.p,left).forEach(p=>{const e=el(`<button class="opt">${p[1]}</button>`,r);e.onclick=()=>{if(!sel)return bad(l);if(sel._p===p){[sel,e].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});sel=null;beep(1);if(++k===g.p.length)done(m,k)}else{m++;bad(e)}}})},
+order(g,b,done){const ol=el('<ol class="line"></ol>',b),o=el('<div class="opts"></div>',b);let k=0,m=0;mix(g.i,g.i).forEach(x=>{const e=el(`<button class="opt">${x[1]}</button>`,o);e.onclick=()=>{if(x===g.i[k]){el(`<li><b>${x[0]}</b><span>${x[1]}</span></li>`,ol);e.remove();beep(1);if(++k===g.i.length)done(m,k)}else{m++;bad(e)}}})},
 num(g,b,done){const P=[[60,'soixante','60'],[80,'quatre-vingt','four twenties'],[10,'dix','10'],[9,'neuf','9']];let k=0,m=0,sum=0;el(`<div class="word">${g.n}</div>`,b);const out=el('<div class="gloss" style="font-size:20px">?</div>',b),bs=el('<div class="buckets"></div>',b);let said=[];
 P.forEach((p,j)=>{const e=el(`<button class="bk" style="--c:${[B,'#1f78c9','#6a3fb5','#4a4fc4'][j]}">${p[1]}<small>${p[2]}</small></button>`,bs);e.onclick=()=>{if(k>=g.a.length)return;if(g.a[k]===p[0]){said.push(p[1]);sum+=p[0];out.textContent=said.join('-')+' = '+sum;beep(1);if(++k===g.a.length){[...bs.children].forEach(x=>x.disabled=true);done(m?1:0,1,`${g.n} is ${said.join('-')}.`)}}else{m++;bad(e)}}})},
 silent(g,b,done){let k=0,m=0;const d=el('<div class="tiles"></div>',b);[...g.w].forEach((c,j)=>{const e=el(`<button class="t" style="text-transform:none">${c}</button>`,d);e.onclick=()=>{if(g.s.includes(j)){e.disabled=true;beep(1);if(++k===g.s.length)done(m?1:0,1,g.why)}else{m++;bad(e)}}})}};
